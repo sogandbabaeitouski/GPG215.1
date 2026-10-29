@@ -6,8 +6,7 @@ public class MobileButttons : MonoBehaviour, IPointerDownHandler, IPointerUpHand
     public enum ButtonType
     {
         Left,
-        Right,
-        Jump
+        Right
     }
     
     public ButtonType buttonType;
@@ -22,10 +21,6 @@ public class MobileButttons : MonoBehaviour, IPointerDownHandler, IPointerUpHand
         else if (buttonType == ButtonType.Right)
         {
             playerMovement.SetMoveRight(true);
-        }
-        else if (buttonType == ButtonType.Jump)
-        {
-            playerMovement.Jump();
         }
     }
 
