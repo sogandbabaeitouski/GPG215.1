@@ -1,0 +1,50 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class LevelGoal : MonoBehaviour
+{
+    [Header("Next Level")]
+    public string nextSceneName = "Level2";
+
+    [Header("Goal Platform")]
+    public SpriteRenderer goalPlatformRenderer;
+
+    [Header("Colours")]
+    public Color lockedColour = Color.red;
+    public Color unlockedColour = Color.green;
+
+    private bool isUnlocked;
+    private bool levelCompleted;
+
+    void Start()
+    {
+        // Goal starts locked and red
+        isUnlocked = false;
+
+        goalPlatformRenderer.color = lockedColour;
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        // Only complete the level when the goal is unlocked
+        if (other.CompareTag("Player") && isUnlocked && !levelCompleted)
+        {
+            levelCompleted = true;
+            SceneManager.LoadScene(nextSceneName);
+        }
+    }
+
+    public void UnlockGoal()
+    {
+        if (isUnlocked)
+        {
+            return;
+        }
+
+        // Unlock the goal
+        isUnlocked = true;
+
+        // Turn the goal platform green
+        goalPlatformRenderer.color = unlockedColour;
+    }
+}

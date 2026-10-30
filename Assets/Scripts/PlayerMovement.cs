@@ -127,6 +127,8 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, bounceForce);
 
         lastBounceTime = Time.time;
+        
+        Debug.Log("Bounced with force: " + bounceForce);
     }
 
     void LimitBounceHeight()
