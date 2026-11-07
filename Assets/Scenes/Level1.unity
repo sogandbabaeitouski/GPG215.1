@@ -352,7 +352,7 @@ GameObject:
   - component: {fileID: 177054279}
   - component: {fileID: 177054280}
   - component: {fileID: 177054281}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Layer 5 copy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -368,11 +368,11 @@ Transform:
   m_GameObject: {fileID: 177054278}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 14.2477, y: 0.007952322, z: -0.26000002}
-  m_LocalScale: {x: 1.2079645, y: 0.99408275, z: 1}
+  m_LocalPosition: {x: 10.42, y: -3.7090003, z: -0.36}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 816133761}
+  m_Father: {fileID: 705741618}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &177054280
 SpriteRenderer:
@@ -2074,6 +2074,7 @@ Transform:
   - {fileID: 478175983}
   - {fileID: 1257909053}
   - {fileID: 816133761}
+  - {fileID: 177054279}
   - {fileID: 2128882351}
   - {fileID: 1614746887}
   m_Father: {fileID: 0}
@@ -2108,8 +2109,7 @@ Transform:
   m_LocalPosition: {x: -3.6708, y: -3.717, z: -0.1}
   m_LocalScale: {x: 0.82783884, y: 1.0059525, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 177054279}
+  m_Children: []
   m_Father: {fileID: 705741618}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &816133762
@@ -2646,8 +2646,8 @@ Transform:
   m_GameObject: {fileID: 1257909052}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.5969, y: -0.1527, z: 0}
-  m_LocalScale: {x: 0.9272685, y: 0.8893231, z: 1}
+  m_LocalPosition: {x: 2.5969, y: 0.3, z: 0}
+  m_LocalScale: {x: 1.0779496, y: 0.8893231, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 705741618}
@@ -2767,6 +2767,7 @@ MonoBehaviour:
   levelGoal: {fileID: 1914387565}
   inactiveColour: {r: 1, g: 0, b: 0, a: 1}
   activatedColour: {r: 0, g: 1, b: 0, a: 1}
+  Lid: {fileID: 1582801035}
 --- !u!61 &1317936506
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3206,13 +3207,14 @@ GameObject:
   m_Component:
   - component: {fileID: 1582801036}
   - component: {fileID: 1582801037}
-  m_Layer: 0
+  - component: {fileID: 1582801038}
+  m_Layer: 3
   m_Name: Lid
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1582801036
 Transform:
   m_ObjectHideFlags: 0
@@ -3287,6 +3289,52 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!61 &1582801038
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1582801035}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -1.13, y: 0.185}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 1, y: 0}
+    oldSize: {x: 2.26, y: 0.37}
+    newSize: {x: 2.26, y: 0.37}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 2.26, y: 0.37}
+  m_EdgeRadius: 0
 --- !u!1 &1614746886
 GameObject:
   m_ObjectHideFlags: 0
@@ -3298,7 +3346,7 @@ GameObject:
   - component: {fileID: 1614746887}
   - component: {fileID: 1614746888}
   - component: {fileID: 1614746889}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Goal_Platform 1_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3314,11 +3362,12 @@ Transform:
   m_GameObject: {fileID: 1614746886}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.379, y: -3.706, z: -0.06}
+  m_LocalPosition: {x: 12.675001, y: -3.706, z: -0.06}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1582801036}
+  - {fileID: 1914387567}
   m_Father: {fileID: 705741618}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1614746888
@@ -3577,6 +3626,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelGoal
   nextSceneName: Level2
   goalPlatformRenderer: {fileID: 1614746888}
+  goalLidRenderer: {fileID: 1582801037}
   lockedColour: {r: 1, g: 0, b: 0, a: 1}
   unlockedColour: {r: 0, g: 1, b: 0, a: 1}
 --- !u!58 &1914387566
@@ -3623,12 +3673,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1914387564}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.2, y: -4, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.016409874, y: 0.2, z: 0.06}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1614746887}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1975062238
 GameObject:
@@ -3881,8 +3931,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 6
   normalBounceForce: 7
-  highBounceForce: 8
-  lowBounceForce: 5
+  highBounceForce: 7
+  lowBounceForce: 7
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -4434,7 +4484,6 @@ SceneRoots:
   - {fileID: 351973062}
   - {fileID: 1142765742}
   - {fileID: 564715054}
-  - {fileID: 1914387567}
   - {fileID: 1975062241}
   - {fileID: 657184701}
   - {fileID: 691438090}

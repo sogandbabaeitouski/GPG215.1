@@ -9,6 +9,9 @@ public class GoalButton : MonoBehaviour
     public Color inactiveColour = Color.red;
     public Color activatedColour = Color.green;
 
+    [Header("Lid")] 
+    public GameObject Lid;
+
     private SpriteRenderer spriteRenderer;
 
     private bool isActivated;
@@ -42,5 +45,8 @@ public class GoalButton : MonoBehaviour
 
         // Unlock the goal
         levelGoal.UnlockGoal();
+        
+        //Disable Lid game object
+        Lid.SetActive(false);
     }
 }
