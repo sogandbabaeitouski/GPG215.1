@@ -3,6 +3,8 @@ using UnityEngine.SceneManagement;
 
 public class LevelGoal : MonoBehaviour
 {
+    [SerializeField] private GameObject gateLid;
+
     [Header("Next Level")]
     public string nextSceneName = "Level2";
 
@@ -18,6 +20,8 @@ public class LevelGoal : MonoBehaviour
 
     void Start()
     {
+        gateLid.SetActive(true);
+
         // Goal starts locked and red
         isUnlocked = false;
 
@@ -40,6 +44,8 @@ public class LevelGoal : MonoBehaviour
         {
             return;
         }
+
+        gateLid.SetActive(false);
 
         // Unlock the goal
         isUnlocked = true;
