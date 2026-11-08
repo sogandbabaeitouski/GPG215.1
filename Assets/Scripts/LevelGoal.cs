@@ -11,6 +11,9 @@ public class LevelGoal : MonoBehaviour
     [Header("Goal Platform")]
     public SpriteRenderer goalPlatformRenderer;
 
+    [Header("Goal Lid")] 
+    public SpriteRenderer goalLidRenderer;
+
     [Header("Colours")]
     public Color lockedColour = Color.red;
     public Color unlockedColour = Color.green;
@@ -26,6 +29,7 @@ public class LevelGoal : MonoBehaviour
         isUnlocked = false;
 
         goalPlatformRenderer.color = lockedColour;
+        goalLidRenderer.color = lockedColour;
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -52,5 +56,7 @@ public class LevelGoal : MonoBehaviour
 
         // Turn the goal platform green
         goalPlatformRenderer.color = unlockedColour;
+        
+        goalLidRenderer.color = unlockedColour;
     }
 }
