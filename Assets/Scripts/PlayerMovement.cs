@@ -128,7 +128,7 @@ public class PlayerMovement : MonoBehaviour
 
         lastBounceTime = Time.time;
         
-        Debug.Log("Bounced with force: " + bounceForce);
+      //  Debug.Log("Bounced with force: " + bounceForce);
     }
 
     void LimitBounceHeight()

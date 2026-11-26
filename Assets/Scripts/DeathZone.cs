@@ -21,6 +21,9 @@ public class DeathZone : MonoBehaviour
     {
         // Prevent the death zone from activating multiple times
         isDead = true;
+        
+        // Record the player's death in Unity Analytics
+        GameAnalyticsManager.Instance?.RecordPlayerDied(SceneManager.GetActiveScene().name);
 
         // Freeze the game
         Time.timeScale = 0f;

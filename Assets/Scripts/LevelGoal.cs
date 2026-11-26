@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class LevelGoal : MonoBehaviour
 {
@@ -20,6 +21,8 @@ public class LevelGoal : MonoBehaviour
 
     private bool isUnlocked;
     private bool levelCompleted;
+    
+    private float levelStartTime;
 
     void Start()
     {
@@ -30,6 +33,20 @@ public class LevelGoal : MonoBehaviour
 
         goalPlatformRenderer.color = lockedColour;
         goalLidRenderer.color = lockedColour;
+                
+        // Start tracking the level completion time
+        levelStartTime = Time.time;
+        
+        // Record when this level starts
+        StartCoroutine(RecordLevelStartedWhenReady());
+    }
+    
+    IEnumerator RecordLevelStartedWhenReady()
+    {
+        // Wait until Unity Analytics is initialized and consent is granted
+        yield return new WaitUntil(() => GameAnalyticsManager.Instance != null && GameAnalyticsManager.Instance.IsReadyToRecord);
+
+        GameAnalyticsManager.Instance.RecordLevelStarted(SceneManager.GetActiveScene().name);
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -38,6 +55,16 @@ public class LevelGoal : MonoBehaviour
         if (other.CompareTag("Player") && isUnlocked && !levelCompleted)
         {
             levelCompleted = true;
+            
+            // Calculate how long the player took to complete the level
+            float completionTime = Time.time - levelStartTime;
+
+            // Record level completion in Unity Analytics
+            GameAnalyticsManager.Instance?.RecordLevelCompleted(SceneManager.GetActiveScene().name, completionTime);
+            
+            // Submit completion time to LootLocker leaderboard
+            LootLockerManager.Instance?.SubmitCompletionTime(completionTime);
+            
             SceneManager.LoadScene(nextSceneName);
         }
     }

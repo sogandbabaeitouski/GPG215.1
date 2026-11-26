@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GoalButton : MonoBehaviour
 {
@@ -48,5 +49,8 @@ public class GoalButton : MonoBehaviour
         
         //Disable Lid game object
         Lid.SetActive(false);
+        
+        // Record goal button activation in Unity Analytics
+        GameAnalyticsManager.Instance?.RecordGoalButtonActivated(SceneManager.GetActiveScene().name);
     }
 }
