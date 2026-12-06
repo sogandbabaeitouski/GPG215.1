@@ -12,8 +12,16 @@ public class GameAnalyticsManager : MonoBehaviour
     private bool hasAnalyticsConsent;
     public bool IsReadyToRecord => servicesInitialized && hasAnalyticsConsent;
 
+    [Header("Consent UI")]
+    [SerializeField] private GameObject consentPanel; //consent panel which appears at the time of launch
+
     void Awake()
     {
+        if (consentPanel != null)
+        {
+            consentPanel.SetActive(true);
+        }
+
         // Prevent duplicate managers.
         if (Instance != null && Instance != this)
         {
@@ -62,6 +70,11 @@ public class GameAnalyticsManager : MonoBehaviour
         EndUserConsent.SetConsentState(consent);
 
         hasAnalyticsConsent = true;
+
+        if (consentPanel != null)
+        {
+            consentPanel.SetActive(false);
+        }
 
         Debug.Log("Analytics consent granted!");
     }

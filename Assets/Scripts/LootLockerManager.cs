@@ -77,4 +77,35 @@ public class LootLockerManager : MonoBehaviour
             }
         );
     }
+
+///---------------------------------------------------------------------------------players' name input 
+    public void SetPlayerName(string playerName)
+    {
+        if (!isLoggedIn)
+        {
+            Debug.LogWarning("LootLocker is not logged in yet.");
+            return;
+        }
+
+        playerName = playerName.Trim();
+
+        if (playerName.Length < 3 || playerName.Length > 8)
+        {
+            Debug.LogWarning("Username must be 3–8 characters.");
+            return;
+        }
+
+        LootLockerSDKManager.SetPlayerName(playerName, response =>
+        {
+            if (response.success)
+            {
+                Debug.Log("Username saved: " + playerName);
+            }
+            else
+            {
+                Debug.LogError("Failed to save username.");
+            }
+        });
+    }
+
 }
