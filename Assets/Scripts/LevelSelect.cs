@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -6,21 +7,30 @@ public class LevelSelect : MonoBehaviour
 {
     public Button[] buttons;
 
+    private const string UnlockKey = "Unlocked level";
 
     private void Awake()
     {
-        int unlockedLevels = PlayerPrefs.GetInt("Unlocked level", 1); //keeping l1 unlocked
+        int unlockedLevels = PlayerPrefs.GetInt(UnlockKey, 1);
 
         for (int i = 0; i < buttons.Length; i++)
         {
-            buttons[i].interactable = false;
+            buttons[i].interactable = i < unlockedLevels;
         }
-        for (int i = 0;i < unlockedLevels; i++)
+    }
+
+    public static void UnlockNextLevel(int completedLevel)
+    {
+        int unlockedLevels = PlayerPrefs.GetInt(UnlockKey, 1);
+        int nextLevel = completedLevel + 1;
+
+        if (nextLevel > unlockedLevels)
         {
-            buttons[i].interactable = true;
+            PlayerPrefs.SetInt(UnlockKey, nextLevel);
+            PlayerPrefs.Save();
+
+            Debug.Log("Level " + nextLevel + " unlocked!");
         }
-            
-        
     }
 
     public void OpenScene(int levelIndex)
