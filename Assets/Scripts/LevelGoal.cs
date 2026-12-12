@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
@@ -22,6 +21,9 @@ public class LevelGoal : MonoBehaviour
     [Header("Colours")]
     public Color lockedColour = Color.red;
     public Color unlockedColour = Color.green;
+    
+    [Header("Results Screen")]
+    [SerializeField] private GameObject resultsPanel;
 
     private bool isUnlocked;
     private bool levelCompleted;
@@ -31,6 +33,8 @@ public class LevelGoal : MonoBehaviour
     void Start()
     {
         gateLid.SetActive(true);
+        
+        resultsPanel.SetActive(false);
 
         isUnlocked = false;
 
@@ -75,9 +79,10 @@ public class LevelGoal : MonoBehaviour
             LevelSelect.UnlockNextLevel(currentLevelNumber);
 
             Debug.Log("Level " + currentLevelNumber + " completed!");
+            
+            resultsPanel.SetActive(true);
 
-            //load next scene
-            SceneManager.LoadScene(nextSceneName);
+            Time.timeScale = 0f;
         }
     }
 
@@ -94,5 +99,23 @@ public class LevelGoal : MonoBehaviour
 
         goalPlatformRenderer.color = unlockedColour;
         goalLidRenderer.color = unlockedColour;
+    }
+    
+    public void LoadNextLevel()
+    {
+        // Resume normal game time
+        Time.timeScale = 1f;
+
+        // Load the next level
+        SceneManager.LoadScene(nextSceneName);
+    }
+
+    public void ReplayLevel()
+    {
+        // Resume normal game time
+        Time.timeScale = 1f;
+
+        // Restart the current level
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
